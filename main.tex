@@ -1,0 +1,313 @@
+\documentclass{rapportENSIAS}
+\usepackage{lipsum}
+\usepackage{minted}
+\usepackage{setspace}
+\definecolor{bg}{rgb}{0.95,0.95,0.95} % Adjust the RGB values as needed
+
+\usepackage{titlesec} % For customizing chapter and section titles
+\usepackage{tocloft} % For customizing the table of contents
+\usepackage{hyperref} % For adding hyperlinks
+\usepackage{graphicx}
+\usepackage[inkscapeexe={"C:/Program Files/Inkscape/bin/inkscape.exe"}]{svg}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,shadows,decorations.pathmorphing}
+
+
+\title{Rapport ENSIAS - Template} %Titre du fichier
+
+\begin{document}
+
+%----------- Informations du rapport ---------
+
+\titre{Réalisation du Portail Interactif du COS'ONE} %Titre du fichier .pdf
+%\UE{UE PRO} %Nom de la UE
+\sujet{Stage de Fin d'Année - PFA} %Nom du sujet
+
+\enseignant{Ilyass \textsc{Boussidou}} %Nom de l'enseignant
+\enseignants{Sanaa \textsc{El Fkihi}}
+\eleves{Moubarak \textsc{Benaqqa}} %Nom des élèves
+
+\jury{ Widad \textsc{ETTAZI}\\  
+        Hatim \textsc{GUERMAH}\\
+    }
+
+%----------- Initialisation -------------------
+        
+\fairemarges %Afficher les marges
+\fairepagedegarde % Créer la page de garde
+
+%--------------les premiers pages--------------
+
+
+
+
+
+%ecrire ici abstract
+\include{Chapters/remerciement}
+
+% --- Page Résumé ---
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+\vspace{0.8\baselineskip} % espace sous le titre
+
+% Aération du texte (local à ce fichier)
+\begingroup
+\setlength{\parindent}{0pt}      % pas d'indentation
+\setlength{\parskip}{0.8\baselineskip} % espace entre paragraphes
+
+Le portail COS'ONE est un projet de gestion des réservations basé sur une base de données relationnelle PostgreSQL, automatiquement générée et maintenue via Hibernate à partir d'entités JPA. Le schéma centralise sept tables clés couvrant les utilisateurs, les centres de vacances, les types de logement, les réservations, les personnes accompagnantes, ainsi que les mécanismes d'authentification et de vérification SMS.
+
+Les principales relations structurent un flux de réservation cohérent : chaque réservation fait référence à un centre et à un type de logement, et peut inclure plusieurs personnes accompagnantes. L'intégrité des données est assurée par des clés étrangères, des contraintes d'unicité et de non-nullité, ainsi que des règles de cohérence temporelle.
+
+La performance est optimisée avec des index ciblés sur les critères de recherche fréquemment utilisés (matricule employé, dates, statut).
+
+Enfin, la sécurité repose sur Spring Security pour le chiffrement des mots de passe et des validations tant au niveau application qu'au niveau base de données, complétées par des recommandations de sauvegarde régulière.
+
+\par\medskip
+
+\endgroup
+
+% --- Remerciements (avec marge en haut et texte aéré) ---
+\include{Chapters/Abstract}
+
+
+
+
+
+
+\vfill  % push content up from bottom
+
+\chapter*{Liste des Abréviations}
+\addcontentsline{toc}{chapter}{Liste des Abréviations}
+
+\begin{description}
+    \item[API] Application Programming Interface
+    \item[BDD] Base de Données
+    \item[CIN] Carte d'Identité Nationale
+    \item[CMS] Content Management System
+    \item[Component] Composant React - élément réutilisable de l'interface utilisateur
+    \item[Context] Contexte React - mécanisme de partage de données globales
+    \item[COS'ONE] Conseil des Œuvres Sociales de l'Office National de l'Électricité
+    \item[CRUD] Create, Read, Update, Delete
+    \item[CSS] Cascading Style Sheets
+    \item[DTO] Data Transfer Object
+    \item[ESLint] Outil de linting pour JavaScript et React
+    \item[HTML] HyperText Markup Language
+    \item[HTTP] HyperText Transfer Protocol
+    \item[Hook] Hook React - fonction permettant d'utiliser l'état et les fonctionnalités React
+    \item[JPA] Java Persistence API
+    \item[JSON] JavaScript Object Notation
+    \item[JSX] JavaScript XML - syntaxe d'extension pour React
+    \item[JS] JavaScript
+    \item[JWT] JSON Web Token
+    \item[MCD] Modèle Conceptuel de Données
+    \item[MVC] Model-View-Controller
+    \item[ONE] Office National de l'Électricité
+    \item[ONEE] Office National de l'Électricité et de l'Eau Potable
+    \item[PFA] Projet de Fin d'Année
+    \item[PostgreSQL] Système de gestion de base de données relationnelle
+    \item[REST] Representational State Transfer
+    \item[Router] React Router - système de routage pour applications React
+    \item[SMS] Short Message Service
+    \item[SPA] Single Page Application - application web à page unique
+    \item[SQL] Structured Query Language
+    \item[State] État React - données qui déterminent le comportement d'un composant
+    \item[UI] User Interface
+    \item[UX] User Experience
+    \item[Vite] Outil de build moderne pour applications JavaScript/React
+    \item[XML] eXtensible Markup Language
+\end{description}
+
+%------------
+\newpage
+\tabledematieres %Créer la table de matières
+
+\newpage
+\listoffigures
+
+
+%------------ Introduction générale ----------------
+\newpage
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+\section*{Contexte et problématique}
+
+Dans le cadre de la transformation numérique des services publics, les organismes sociaux cherchent à moderniser leurs processus pour améliorer l'expérience utilisateur et optimiser leurs opérations. Le Conseil des Œuvres Sociales de l'Office National de l'Électricité (COS'ONE) fait face à ce défi en souhaitant digitaliser la gestion de ses centres de vacances et de ses réservations.
+
+Historiquement, la gestion des réservations pour les centres de vacances du COS'ONE s'effectuait par des processus manuels et hétérogènes, générant des lenteurs, un manque de visibilité en temps réel et une expérience utilisateur inégale pour les agents de l'ONEE et leurs familles.
+
+\section*{Objectifs du projet}
+
+Ce projet de fin d'année vise à concevoir et développer un portail interactif complet permettant de :
+
+\begin{itemize}
+    \item Centraliser la gestion des centres de vacances et de leurs types de logement
+    \item Digitaliser le processus complet de réservation depuis la consultation jusqu'à la confirmation
+    \item Assurer une authentification sécurisée avec support des utilisateurs internes et externes
+    \item Fournir des outils d'administration pour la gestion des utilisateurs et des statistiques
+    \item Garantir la sécurité des données et la conformité aux standards
+\end{itemize}
+
+\section*{Approche méthodologique}
+
+La réalisation de ce projet s'appuie sur une architecture moderne basée sur Spring Boot \cite{springboot} pour le backend et une interface web responsive avec React \cite{react}. L'approche suivie comprend :
+
+\begin{itemize}
+    \item Une analyse approfondie des besoins métier et des contraintes techniques
+    \item Une conception orientée objet avec modélisation UML \cite{uml}
+    \item Un développement itératif avec tests continus
+    \item Une architecture en couches respectant les bonnes pratiques
+    \item Une sécurité robuste avec Spring Security \cite{springsecurity}
+\end{itemize}
+
+\section*{Plan du rapport}
+
+Ce rapport présente la réalisation du portail interactif du COS'ONE selon la structure suivante :
+
+\begin{itemize}
+    \item \textbf{Chapitre 1} : Présentation de l'organisme COS'ONE et de son contexte
+    \item \textbf{Chapitre 2} : Présentation détaillée du projet, de ses objectifs et contraintes
+    \item \textbf{Chapitre 3} : Analyse et conception du système (diagrammes UML, modélisation)
+    \item \textbf{Chapitre 4} : Réalisation technique et implémentation
+    \item \textbf{Conclusion} : Bilan du projet et perspectives d'évolution
+\end{itemize}
+
+%------------ Corps du rapport ----------------
+\include{Chapters/chapter1}
+\include{Chapters/chapter2}
+\include{Chapters/chapter3}
+\include{Chapters/chapter4}
+%\include{Chapters/chapter5}
+
+%------------ Liste of listings----------------
+%\renewcommand\listoflistingscaption{Liste des codes source}
+%\listoflistings
+\newpage
+\chapter*{Conclusion Générale}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+
+\section*{Bilan du projet}
+
+La réalisation du portail interactif du COS'ONE a permis de développer une solution complète de gestion des réservations pour les centres de vacances. Ce projet a abouti à la création d'un système web moderne, sécurisé et performant qui répond aux besoins identifiés lors de l'analyse des exigences.
+
+\subsection*{Objectifs atteints}
+
+Les objectifs principaux du projet ont été largement atteints :
+
+\begin{itemize}
+    \item \textbf{Centralisation réussie} : Le portail unifie la gestion des centres de vacances, des types de logement et des réservations dans une interface cohérente
+    \item \textbf{Digitalisation complète} : Le processus de réservation est entièrement digitalisé, de la consultation à la confirmation
+    \item \textbf{Sécurité renforcée} : L'authentification multi-niveaux (interne/externe) et la vérification SMS garantissent la sécurité des accès
+    \item \textbf{Expérience utilisateur optimisée} : L'interface responsive et intuitive facilite l'utilisation pour tous les types d'utilisateurs
+    \item \textbf{Administration efficace} : Les outils d'administration permettent une gestion complète des utilisateurs et des statistiques
+\end{itemize}
+
+\subsection*{Apports techniques}
+
+Le projet a permis de mettre en œuvre et de maîtriser plusieurs technologies et concepts avancés :
+
+\begin{itemize}
+    \item \textbf{Architecture Spring Boot} : Développement d'une application web robuste avec Spring MVC, Spring Security et Spring Data JPA
+    \item \textbf{Gestion des données} : Modélisation relationnelle avec PostgreSQL et optimisation des performances via l'indexation
+    \item \textbf{Sécurité applicative} : Implémentation de mécanismes de sécurité avancés (chiffrement, validation, contrôle d'accès)
+    \item \textbf{Intégration externe} : Connexion avec des services SMS et gestion des codes d'authentification
+    \item \textbf{Interface utilisateur moderne} : Développement d'une Single Page Application (SPA) avec React, Vite, et technologies web modernes
+    \item \textbf{Architecture frontend} : Composants React, gestion d'état avec Context API, et routage avec React Router
+\end{itemize}
+
+\section*{Défis relevés}
+
+Le développement du portail a présenté plusieurs défis techniques et méthodologiques :
+
+\begin{itemize}
+    \item \textbf{Complexité des processus métier} : Modélisation des règles de gestion complexes (disponibilité, paiement, accompagnants)
+    \item \textbf{Sécurité multi-niveaux} : Gestion de différents types d'utilisateurs avec des processus d'authentification distincts
+    \item \textbf{Performance et scalabilité} : Optimisation des requêtes et gestion des pics de charge saisonniers
+    \item \textbf{Intégration des systèmes} : Connexion avec des services externes (SMS) et gestion des données hétérogènes
+\end{itemize}
+
+\section*{Perspectives d'évolution}
+
+Le portail du COS'ONE offre de nombreuses possibilités d'extension et d'amélioration :
+
+\subsection*{Fonctionnalités à court terme}
+\begin{itemize}
+    \item Intégration d'un système de paiement en ligne temps réel
+    \item Développement d'une application mobile native
+    \item Amélioration des tableaux de bord avec des métriques avancées
+    \item Extension à d'autres services du COS'ONE (clubs, restauration)
+\end{itemize}
+
+\subsection*{Améliorations techniques}
+\begin{itemize}
+    \item Migration vers une architecture microservices
+    \item Implémentation de tests automatisés complets
+    \item Déploiement en production avec monitoring avancé
+    \item Optimisation des performances avec mise en cache
+\end{itemize}
+
+\subsection*{Évolutions métier}
+\begin{itemize}
+    \item Intégration avec d'autres systèmes de l'ONEE
+    \item Développement d'API pour partenaires externes
+    \item Mise en place de workflows d'approbation avancés
+    \item Système de notifications push et email
+\end{itemize}
+
+\section*{Apprentissages et compétences développées}
+
+Ce projet de fin d'année a été l'occasion de développer et de consolider de nombreuses compétences :
+
+\begin{itemize}
+    \item \textbf{Analyse et conception} : Maîtrise des méthodes d'analyse UML et de conception orientée objet
+    \item \textbf{Développement web full-stack} : Expertise dans Spring Boot backend et React frontend
+    \item \textbf{Architecture moderne} : Conception d'applications SPA avec séparation backend/frontend
+    \item \textbf{Gestion de projet} : Planification, suivi et livraison d'un projet complexe
+    \item \textbf{Sécurité informatique} : Implémentation de bonnes pratiques de sécurité applicative
+    \item \textbf{Base de données} : Modélisation relationnelle et optimisation des performances
+    \item \textbf{Développement React} : Composants fonctionnels, hooks, Context API et React Router
+\end{itemize}
+
+\section*{Conclusion}
+
+Le portail interactif du COS'ONE représente une solution moderne et complète pour la digitalisation de la gestion des réservations. Ce projet démontre la capacité à concevoir, développer et déployer une application web complexe répondant aux besoins réels d'une organisation.
+
+L'approche méthodologique adoptée, alliant analyse rigoureuse, conception structurée et développement itératif, a permis de livrer un produit de qualité qui répond aux attentes du commanditaire tout en respectant les contraintes techniques et temporelles.
+
+Ce projet constitue une expérience enrichissante qui prépare à la gestion de projets informatiques complexes dans un contexte professionnel, tout en consolidant les compétences techniques et méthodologiques acquises lors de la formation.
+
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\newpage
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+
+\section*{Code Source et Repository GitHub}
+
+Ce projet est disponible sur GitHub pour consultation.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.3\linewidth]{logos/qr-code.png}
+\caption{QR Code - Accès rapide au repository GitHub}
+\label{fig:qr-github}
+\end{figure}
+
+\subsection*{Informations du Repository}
+
+\textbf{URL du Repository :} \url{https://github.com/Benaqqa/Portail}
+
+\textbf{Description :} Portail interactif du COS'ONE - Système de gestion des réservations pour centres de vacances
+
+
+
+
+
+
+\textbf{Note :} Utilisez le QR code ci-dessus pour un accès rapide au repository depuis votre appareil mobile.
+
+\end{document}

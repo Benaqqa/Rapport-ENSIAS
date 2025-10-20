@@ -1,0 +1,144 @@
+\chapter{Cadre et Spécifications du Projet}
+\section{Probl\'ematique}
+La gestion des prestations sociales (centres de vacances, clubs, restauration collective, accompagnement social, etc.) exige des processus fiables, tra\c{c}ables et accessibles. Historiquement, certaines demandes \'etaient trait\'ees via des circuits manuels ou h\'et\'erog\`enes, g\'en\'erant des lenteurs, un manque de visibilit\'e temps r\'eel et une exp\'erience utilisateur in\'egale.
+
+Le besoin m\'etier porte sur un portail unifi\'e, s\'ecuris\'e et performant permettant aux agents de consulter l'offre, v\'erifier la disponibilit\'e, r\'eserver en ligne et suivre leurs dossiers, tout en offrant \`a l'administration des tableaux de bord et des outils de pilotage.
+\section{Objectifs}
+Les objectifs du projet sont :
+\begin{itemize}
+    \item \textbf{Centralisation} des services et des donn\'ees dans un portail unique ;
+    \item \textbf{Digitalisation} des parcours cl\'es (consultation, r\'eservation, paiement, suivi) ;
+    \item \textbf{Am\'elioration de l'exp\'erience} des agents (simplicité, transparence, temps de r\'eponse) ;
+    \item \textbf{Pilotage} via des statistiques et indicateurs op\'erationnels ;
+    \item \textbf{S\'ecurit\'e et conformit\'e} \`a l'\'etat de l'art.
+\end{itemize}
+Indicateurs de r\'eussite (exemples) : taux de r\'eservations en ligne, d\'elai moyen de traitement, taux de r\'eclamations, disponibilit\'e du service.
+\section{P\'erim\`etre et exclusions}
+\textbf{Inclus} : gestion des centres, types de logement, disponibilit\'e, r\'eservations, paiement et confirmations, gestion des utilisateurs et r\^oles, v\'erification SMS.
+
+\textbf{Exclus (version initiale)} : moyens de paiement int\'egr\'es en temps r\'eel, application mobile native, gestion avanc\'ee de la restauration et des clubs (couverture partielle via contenus CMS).
+\section{Utilisateurs cibles et cas d'usage principaux}
+\textbf{Agents (utilisateurs finaux)} : consulter les centres et types de logement, v\'erifier la disponibilit\'e, cr\'eer et suivre une r\'eservation, confirmer un paiement.
+
+\textbf{Administrateurs} : g\'erer le catalogue (centres, types), g\'erer les utilisateurs et leurs r\^oles, g\'en\'erer des codes d'authentification, consulter des statistiques.
+
+Cas d'usage cl\'es : inscription avec code externe et v\'erification SMS, connexion, consultation et filtrage, r\'eservation, calcul de prix, confirmation de paiement.
+\section{Contraintes}
+\subsection*{Techniques}
+\begin{itemize}
+    \item \textbf{Disponibilit\'e et r\'eactivit\'e} : temps de r\'eponse court en heures ouvr\'ees, service utilisable sous charge saisonni\`ere (pics de r\'eservation) ;
+    \item \textbf{Compatibilit\'e} : navigateurs r\'ecents (Chrome/Firefox/Edge) et r\'esolutions vari\'ees ;
+    \item \textbf{Int\'egrit\'e des donn\'ees} : contraintes d'unicit\'e (CIN, matricule, t\'el\'ephone), coh\'erence temporelle (date\_debut < date\_fin).
+\end{itemize}
+
+\subsection*{S\'ecurit\'e}
+\begin{itemize}
+    \item \textbf{Contr\^oles d'acc\`es} par r\^oles (USER/ADMIN), filtrage des routes sensibles ;
+    \item \textbf{Authentification} : v\'erification par SMS, politique de mot de passe, verrouillage de compte en cas d'abus ;
+    \item \textbf{Protection} : CSRF, XSS, injections, gestion des sessions, chiffrement des mots de passe ;
+    \item \textbf{Tra\c{c}abilit\'e} : journalisation des op\'erations critiques (cr\'eation/annulation, changements de r\^oles).
+\end{itemize}
+
+\subsection*{L\'egales et conformit\'e}
+\begin{itemize}
+    \item \textbf{Protection des donn\'ees} personnelles (minimisation, dur\'ees de conservation, droits d'acc\`es/rectification) ;
+    \item \textbf{Transparence} : mentions d'information et consentements lorsque n\'ecessaire.
+\end{itemize}
+
+\subsection*{Donn\'ees et qualit\'e}
+\begin{itemize}
+    \item \textbf{Consolidation} d'anciennes sources h\'et\'erog\`enes ;
+    \item \textbf{R\`egles m\'etier} contraignantes (capacit\'e logement, dates, statut de paiement) ;
+    \item \textbf{Jeux de donn\'ees} pour tests et d\'emonstrations.
+\end{itemize}
+
+\subsection*{Performance et disponibilit\'e}
+\begin{itemize}
+    \item Indexation cibl\'ee (matricule, dates, statut) ;
+    \item \textbf{Mont\'ee en charge} pr\'evisionnelle lors des ouvertures de saison ;
+    \item \textbf{Surveillance} et alertes de disponibilit\'e.
+\end{itemize}
+
+\subsection*{Accessibilit\'e et UX}
+\begin{itemize}
+    \item Parcours simples, messages d'erreur explicites, formulaires accessibles ;
+    \item Coh\'erence graphique et responsive de base.
+\end{itemize}
+
+\subsection*{Exploitation}
+\begin{itemize}
+    \item \textbf{D\'elais} et ressources limit\'es ;
+    \item \textbf{D\'eploiement} Maven/Spring Boot et sauvegardes r\'eguli\`eres PostgreSQL ;
+    \item \textbf{Accompagnement au changement} (communication et supports utilisateurs).
+\end{itemize}
+\section{Méthodologie de développement}
+
+\subsection{Approche adoptée}
+Le développement du portail du COS'ONE suit une approche itérative et incrémentale, basée sur les principes de l'ingénierie logicielle moderne. Cette méthodologie permet une adaptation continue aux besoins et contraintes émergentes.
+
+\subsubsection{Phases du projet}
+\begin{enumerate}
+    \item \textbf{Analyse et spécification} : Recueil des besoins, définition des exigences fonctionnelles et non fonctionnelles
+    \item \textbf{Conception} : Modélisation UML, architecture technique et conception de la base de données
+    \item \textbf{Développement} : Implémentation par itérations avec tests continus
+    \item \textbf{Intégration et tests} : Validation fonctionnelle et technique complète
+    \item \textbf{Déploiement} : Mise en production et accompagnement utilisateur
+\end{enumerate}
+
+\subsubsection{Outils et techniques}
+\begin{itemize}
+    \item \textbf{Gestion de projet} : Suivi avec outils de planification et de collaboration
+    \item \textbf{Contrôle de version} : Git pour la gestion du code source
+    \item \textbf{Tests} : Tests unitaires, d'intégration et de validation
+    \item \textbf{Documentation} : Documentation technique et utilisateur
+    \item \textbf{Qualité} : Code review et bonnes pratiques de développement
+\end{itemize}
+
+\section{Choix technologiques}
+
+\subsection{Architecture générale}
+Le portail du COS'ONE adopte une architecture moderne séparant clairement le backend et le frontend :
+
+\textbf{Backend :} \textbf{Java / Spring Boot} (robustesse, sécurité, écosystème mature) avec \textbf{Maven}. Persistance via JPA/Hibernate sur \textbf{PostgreSQL}. Authentification et autorisation via \textbf{Spring Security}, vérification SMS pour la liaison téléphone.
+
+\textbf{Frontend :} Application \textbf{React} moderne (Single Page Application) avec \textbf{Vite} comme outil de build. Interface utilisateur développée avec \textbf{JSX}, \textbf{CSS3} et \textbf{JavaScript ES6+}. Routage géré par \textbf{React Router DOM}.
+
+\subsection{Stack technologique frontend}
+\begin{itemize}
+    \item \textbf{React 18.2.0} : Bibliothèque JavaScript pour la création d'interfaces utilisateur
+    \item \textbf{React Router DOM 6.20.0} : Système de routage pour applications React
+    \item \textbf{Axios 1.6.2} : Client HTTP pour les appels API
+    \item \textbf{Vite 5.0.8} : Outil de build moderne et rapide
+    \item \textbf{ESLint} : Outil de linting pour la qualité du code
+    \item \textbf{Lucide React} : Bibliothèque d'icônes moderne
+\end{itemize}
+
+\subsection{Justification des choix}
+\begin{itemize}
+    \item \textbf{Spring Boot} : Framework mature, écosystème riche, facilité de développement et de déploiement
+    \item \textbf{PostgreSQL} : Base de données relationnelle robuste, support des contraintes complexes
+    \item \textbf{React} : Interface utilisateur moderne, réactive et maintenable avec écosystème riche
+    \item \textbf{Vite} : Build tool rapide avec Hot Module Replacement (HMR) pour le développement
+    \item \textbf{React Router} : Routage côté client performant avec gestion des états d'application
+    \item \textbf{Axios} : Client HTTP robuste avec intercepteurs pour la gestion des erreurs
+    \item \textbf{Spring Security} : Framework de sécurité éprouvé, gestion complète de l'authentification
+    \item \textbf{Maven} : Outil de build standardisé, gestion des dépendances et packaging
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.4\linewidth]{logos/spring_boot.png}
+\caption{Spring Boot - Framework de développement Java}
+\label{fig:spring-boot}
+\end{figure}
+
+Le choix de Spring Boot \cite{springboot} s'impose naturellement pour ce projet grâce à sa maturité, son écosystème riche et sa facilité de déploiement. Spring Boot permet de créer rapidement des applications web robustes avec une configuration minimale, tout en offrant une intégration native avec Spring Security \cite{springsecurity} pour la gestion de l'authentification et de l'autorisation.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{logos/postgresql.png}
+\caption{PostgreSQL - Système de gestion de base de données relationnelle}
+\label{fig:postgresql}
+\end{figure}
+
+PostgreSQL \cite{postgresql} constitue le choix optimal pour la persistance des données du portail COS'ONE. Cette base de données relationnelle robuste offre une excellente performance, une fiabilité éprouvée et un support complet des fonctionnalités avancées nécessaires à la gestion des réservations, notamment les contraintes d'intégrité, les index optimisés et les transactions ACID.

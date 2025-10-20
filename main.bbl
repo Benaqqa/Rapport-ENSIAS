@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{maven}
+{Apache Software Foundation}.
+\newblock Apache maven documentation, 2024.
+\newblock Documentation officielle Apache Maven.
+
+\bibitem{axios}
+{Axios Contributors}.
+\newblock Axios documentation, 2024.
+\newblock Documentation officielle Axios.
+
+\bibitem{react}
+{Meta Platforms}.
+\newblock React documentation, 2024.
+\newblock Documentation officielle React.
+
+\bibitem{uml}
+{Object Management Group}.
+\newblock Unified modeling language, 2024.
+\newblock Standard UML officiel.
+
+\bibitem{springboot}
+{Pivotal Software}.
+\newblock Spring boot reference documentation, 2024.
+\newblock Documentation officielle Spring Boot.
+
+\bibitem{springsecurity}
+{Pivotal Software}.
+\newblock Spring security reference, 2024.
+\newblock Documentation officielle Spring Security.
+
+\bibitem{postgresql}
+{PostgreSQL Global Development Group}.
+\newblock Postgresql documentation, 2024.
+\newblock Documentation officielle PostgreSQL.
+
+\end{thebibliography}

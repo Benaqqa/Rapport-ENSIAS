@@ -1,0 +1,176 @@
+\chapter{Implémentation et Développement}
+\section{Architecture du code}
+
+\subsection{Architecture générale}
+Le projet adopte une architecture moderne séparant clairement le backend et le frontend, permettant une évolution indépendante et une meilleure maintenabilité.
+
+\subsection{Back-end Spring Boot}
+Le backend est structur\'e selon une architecture en couches :
+\begin{itemize}
+    \item \texttt{controller} : Contr\^oleurs REST API pour les endpoints
+    \item \texttt{service} : Logique m\'etier et orchestration
+    \item \texttt{repository} : Acc\`es aux donn\'ees via Spring Data JPA
+    \item \texttt{model/entity} : Entit\'es JPA et DTOs
+    \item \texttt{config} : Configuration (s\'ecurit\'e, base de donn\'ees)
+\end{itemize}
+
+Contr\^oleurs principaux : gestion de l'authentification, gestion des r\'eservations, administration des centres et utilisateurs. Les services encapsulent la logique m\'etier (v\'erification de disponibilit\'e, cr\'eation et confirmation de r\'eservations). Les repositories Spring Data JPA exposent des requ\^etes d\'eriv\'ees pour les entit\'es (\texttt{User}, \texttt{Reservation}, \texttt{Centre}, \texttt{TypeLogement}, etc.).
+
+\subsection{Front-end React}
+Le frontend est une application React moderne structur\'ee comme suit :
+
+\subsubsection{Architecture des composants}
+\begin{itemize}
+    \item \texttt{pages/} : Pages principales de l'application (Landing, Home, Login, etc.)
+    \item \texttt{context/} : Contexte React pour la gestion de l'\'etat global (AuthContext)
+    \item \texttt{services/} : Services pour les appels API (api.js, adminService.js, etc.)
+    \item \texttt{components/} : Composants r\'eutilisables (à d\'evelopper)
+\end{itemize}
+
+\subsubsection{Pages principales}
+\begin{itemize}
+    \item \textbf{Landing} : Page d'accueil publique avec pr\'esentation du portail
+    \item \textbf{Login} : Authentification utilisateur avec support interne/externe
+    \item \textbf{Home} : Tableau de bord utilisateur avec navigation
+    \item \textbf{Reservation} : Interface de cr\'eation de r\'eservations
+    \item \textbf{UserHistory} : Historique des r\'eservations utilisateur
+    \item \textbf{UserProfile} : Gestion du profil utilisateur
+    \item \textbf{Admin} : Interfaces d'administration (centres, utilisateurs, r\'eservations)
+\end{itemize}
+
+\subsubsection{Gestion de l'\'etat}
+\begin{itemize}
+    \item \textbf{AuthContext} : Gestion globale de l'authentification et des donn\'ees utilisateur
+    \item \textbf{useState/useEffect} : Gestion de l'\'etat local des composants
+    \item \textbf{React Router} : Gestion de la navigation et des routes prot\'eg\'ees
+\end{itemize}
+\section{S\'ecurit\'e et authentification}
+La s\'ecurit\'e est centralis\'ee dans une configuration d\'edi\'ee (Spring Security). Les routes publiques (landing, login, register, assets) et priv\'ees (espaces r\'eserv\'es, administration) sont d\'efinies par r\^oles (USER/ADMIN). Les mots de passe sont chiffr\'es ; l'inscription s'appuie sur des codes externes et une v\'erification SMS pour la liaison t\'el\'ephone.
+\section{Gestion des donn\'ees et migrations}
+La base de donn\'ees PostgreSQL est g\'er\'ee via JPA/Hibernate (mise \`a jour du sch\'ema depuis les entit\'es). Des scripts SQL compl\'etent la d\'efinition (ajouts de colonnes, contraintes) et un fichier CSV d'exemple est utilis\'e pour les jeux de donn\'ees (catalogue ou d\'emonstration). Des index cibles am\'eliorent les requ\^etes fr\'equemment utilis\'ees.
+\section{Développement frontend React}
+
+\subsection{Configuration et outils de développement}
+Le frontend React utilise Vite comme outil de build moderne, offrant :
+\begin{itemize}
+    \item \textbf{Hot Module Replacement (HMR)} : Rechargement instantané des modifications
+    \item \textbf{Build rapide} : Compilation optimisée avec esbuild
+    \item \textbf{Support TypeScript} : Configuration prête pour TypeScript
+    \item \textbf{ESLint} : Linting automatique pour la qualité du code
+\end{itemize}
+
+\subsection{Architecture des composants React}
+\begin{itemize}
+    \item \textbf{Composants fonctionnels} : Utilisation des hooks React (useState, useEffect, useContext)
+    \item \textbf{Context API} : Gestion de l'état global avec AuthContext
+    \item \textbf{Routing} : Navigation avec React Router DOM et routes protégées
+    \item \textbf{Services} : Couche d'abstraction pour les appels API avec Axios
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.3\linewidth]{logos/React.png}
+\caption{React - Bibliothèque JavaScript pour interfaces utilisateur}
+\label{fig:react}
+\end{figure}
+
+React \cite{react} constitue le choix optimal pour le frontend du portail COS'ONE grâce à sa philosophie de composants réutilisables, son écosystème mature et ses performances élevées. La bibliothèque permet de créer des interfaces utilisateur dynamiques et réactives, parfaitement adaptées aux besoins d'une application de gestion de réservations moderne.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{logos/Javascript.png}
+\caption{JavaScript ES6+ - Langage de programmation pour le développement web}
+\label{fig:javascript}
+\end{figure}
+
+JavaScript ES6+ constitue le fondement du développement frontend moderne. Les fonctionnalités avancées du langage, telles que les modules ES6, les fonctions fléchées, les classes, et les promesses, permettent de créer un code plus maintenable et expressif pour l'interface utilisateur du portail.
+
+\subsection{Intégration backend-frontend}
+\begin{itemize}
+    \item \textbf{API REST} : Communication via endpoints REST du backend Spring Boot
+    \item \textbf{Authentification} : Gestion des tokens JWT et sessions
+    \item \textbf{Gestion des erreurs} : Intercepteurs Axios pour la gestion centralisée des erreurs
+    \item \textbf{Validation} : Validation côté client avec feedback utilisateur
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{logos/axios.png}
+\caption{Axios - Client HTTP pour les appels API}
+\label{fig:axios}
+\end{figure}
+
+Axios \cite{axios} constitue la solution privilégiée pour la communication entre le frontend React et le backend Spring Boot. Cette bibliothèque offre une API simple et intuitive pour les requêtes HTTP, avec des fonctionnalités avancées comme les intercepteurs pour la gestion automatique des tokens d'authentification et la gestion centralisée des erreurs.
+
+\section{Tests, d\'eploiement et ex\'ecution}
+
+\subsection{Backend}
+Le projet se construit avec Maven. L'ex\'ecution locale utilise un profil de d\'eveloppement avec configuration externalis\'ee. Le d\'eploiement se fait sous forme de jar ex\'ecutable Spring Boot; les variables sensibles (BD, SMS) sont inject\'ees par l'environnement. Des tests unitaires et d'int\'egration peuvent couvrir la logique m\'etier critique et la persistance.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.3\linewidth]{logos/maven.png}
+\caption{Maven - Outil de gestion de projet et de build}
+\label{fig:maven}
+\end{figure}
+
+Maven \cite{maven} assure la gestion complète du cycle de vie du projet backend, de la compilation au packaging. Il gère automatiquement les dépendances, exécute les tests, et produit un JAR exécutable optimisé pour le déploiement en production. Sa configuration déclarative via le fichier pom.xml garantit la reproductibilité des builds.
+
+\subsection{Frontend}
+\begin{itemize}
+    \item \textbf{Développement} : \texttt{npm run dev} avec Vite pour le serveur de développement
+    \item \textbf{Build} : \texttt{npm run build} pour la production avec optimisations
+    \item \textbf{Preview} : \texttt{npm run preview} pour tester le build de production
+    \item \textbf{Linting} : \texttt{npm run lint} pour la vérification de la qualité du code
+\end{itemize}
+
+\subsection{Déploiement intégré}
+Le déploiement combine backend et frontend :
+\begin{itemize}
+    \item \textbf{Backend} : JAR Spring Boot avec API REST
+    \item \textbf{Frontend} : Build Vite intégré ou serveur séparé
+    \item \textbf{Configuration} : Variables d'environnement pour les URLs et clés API
+\end{itemize}
+\section{Intégration et tests}
+
+\subsection{Stratégie de tests}
+Le développement du portail intègre une approche de tests multi-niveaux :
+
+\begin{itemize}
+    \item \textbf{Tests unitaires} : Validation de la logique métier des services
+    \item \textbf{Tests d'intégration} : Vérification des interactions entre les composants
+    \item \textbf{Tests fonctionnels} : Validation des parcours utilisateur complets
+    \item \textbf{Tests de performance} : Évaluation de la charge et des temps de réponse
+\end{itemize}
+
+\subsection{Validation et recette}
+La validation du système s'effectue selon plusieurs critères :
+\begin{itemize}
+    \item \textbf{Fonctionnelle} : Respect des spécifications et des cas d'usage
+    \item \textbf{Technique} : Performance, sécurité et maintenabilité
+    \item \textbf{Utilisateur} : Ergonomie et facilité d'utilisation
+    \item \textbf{Intégration} : Compatibilité avec l'environnement cible
+\end{itemize}
+
+\section{Déploiement et mise en production}
+
+\subsection{Environnement de déploiement}
+Le portail est déployé dans un environnement contrôlé avec :
+\begin{itemize}
+    \item \textbf{Serveur applicatif} : Tomcat intégré à Spring Boot
+    \item \textbf{Base de données} : PostgreSQL avec configuration optimisée
+    \item \textbf{Sécurité} : Configuration HTTPS et pare-feu applicatif
+    \item \textbf{Monitoring} : Surveillance des performances et de la disponibilité
+\end{itemize}
+
+\subsection{Procédures de mise en production}
+\begin{itemize}
+    \item \textbf{Backup} : Sauvegarde complète avant déploiement
+    \item \textbf{Migration} : Exécution des scripts de migration de base de données
+    \item \textbf{Déploiement} : Installation du package JAR Spring Boot
+    \item \textbf{Validation} : Tests de régression et validation fonctionnelle
+    \item \textbf{Monitoring} : Surveillance continue post-déploiement
+\end{itemize}
+
+\section{Bilan et perspectives}
+Le portail fournit un parcours de réservation de bout en bout et des fonctions d'administration essentielles. Limites connues : absence d'intégration paiement temps réel, couverture partielle des prestations hors réservations. Pistes : intégration d'un PSP, tableaux de bord avancés, extension mobile, et automatisation accrue des tests et du déploiement.

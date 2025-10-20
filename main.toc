@@ -1,0 +1,93 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Remerciements}{1}{section*.1}%
+\contentsline {chapter}{Résumé}{2}{chapter*.2}%
+\contentsline {chapter}{Abstract}{3}{chapter*.3}%
+\contentsline {chapter}{Liste des Abréviations}{4}{chapter*.4}%
+\contentsline {chapter}{Introduction générale}{8}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Pr\'esentation de l'Organisme et du Contexte}{10}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexte et mission}{10}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Activit\'es et services}{10}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Organisation et encadrement}{11}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Environnement technique}{11}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Contexte de la transformation numérique}{11}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Contexte du projet COS'ONE}{11}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Justification du projet}{11}{subsection.1.6.1}%
+\contentsline {chapter}{\numberline {2}Cadre et Spécifications du Projet}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Probl\'ematique}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Objectifs}{13}{section.2.2}%
+\contentsline {section}{\numberline {2.3}P\'erim\`etre et exclusions}{13}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Utilisateurs cibles et cas d'usage principaux}{13}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Contraintes}{14}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Méthodologie de développement}{15}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Approche adoptée}{15}{subsection.2.6.1}%
+\contentsline {subsubsection}{Phases du projet}{15}{subsubsection*.7}%
+\contentsline {subsubsection}{Outils et techniques}{15}{subsubsection*.8}%
+\contentsline {section}{\numberline {2.7}Choix technologiques}{15}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Architecture générale}{15}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Stack technologique frontend}{16}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Justification des choix}{16}{subsection.2.7.3}%
+\contentsline {chapter}{\numberline {3}Analyse et Conception}{18}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Analyse}{18}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Cahier des charges fonctionnel}{18}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Exigences non fonctionnelles}{18}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Diagrammes d'analyse}{19}{subsection.3.1.3}%
+\contentsline {subsubsection}{Processus d'Authentification et Gestion des Utilisateurs}{19}{subsubsection*.11}%
+\contentsline {paragraph}{Processus d'Inscription des Utilisateurs Internes (Employés)}{19}{paragraph*.12}%
+\contentsline {paragraph}{Processus d'Inscription des Utilisateurs Externes}{25}{paragraph*.16}%
+\contentsline {paragraph}{Processus de Gestion des Codes d'Authentification Externes}{26}{paragraph*.18}%
+\contentsline {paragraph}{Bilan du Processus d'Inscription et d'Authentification}{28}{paragraph*.20}%
+\contentsline {subsubsection}{Processus de Réservation et Gestion des Séjours}{31}{subsubsection*.22}%
+\contentsline {paragraph}{Processus de Création de Réservation}{31}{paragraph*.23}%
+\contentsline {paragraph}{Processus de Vérification de Disponibilité}{31}{paragraph*.24}%
+\contentsline {paragraph}{Processus d'Annulation de Réservation}{31}{paragraph*.25}%
+\contentsline {paragraph}{Bilan du Processus de Réservation - Vue d'Ensemble}{32}{paragraph*.26}%
+\contentsline {subsubsection}{Processus de Paiement et Gestion Financière}{34}{subsubsection*.28}%
+\contentsline {paragraph}{Processus de Paiement}{34}{paragraph*.29}%
+\contentsline {paragraph}{Processus de Calcul de Prix}{34}{paragraph*.30}%
+\contentsline {subsubsection}{Processus Système et Communications}{34}{subsubsection*.31}%
+\contentsline {paragraph}{Processus d'Envoi de SMS}{34}{paragraph*.32}%
+\contentsline {paragraph}{Processus de Validation et Contrôles Système}{35}{paragraph*.33}%
+\contentsline {subsubsection}{Points de Contrôle et Gestion des Erreurs}{35}{subsubsection*.34}%
+\contentsline {paragraph}{Stratégies de Validation}{35}{paragraph*.35}%
+\contentsline {paragraph}{Gestion des Erreurs et Exceptions}{35}{paragraph*.36}%
+\contentsline {paragraph}{Monitoring et Traçabilité}{35}{paragraph*.37}%
+\contentsline {section}{\numberline {3.2}Conception}{36}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Mod\`ele de donn\'ees}{36}{subsection.3.2.1}%
+\contentsline {subsubsection}{Modèle Conceptuel de Données (MCD)}{36}{subsubsection*.38}%
+\contentsline {paragraph}{Entités Principales}{36}{paragraph*.39}%
+\contentsline {paragraph}{Relations et Cardinalités}{36}{paragraph*.40}%
+\contentsline {paragraph}{Contraintes d'Intégrité}{38}{paragraph*.42}%
+\contentsline {paragraph}{Index et Performance}{38}{paragraph*.43}%
+\contentsline {subsubsection}{Diagramme de Classes}{38}{subsubsection*.44}%
+\contentsline {paragraph}{Classes Entités (Domain Model)}{38}{paragraph*.45}%
+\contentsline {paragraph}{Classes Services}{38}{paragraph*.46}%
+\contentsline {paragraph}{Classes Controllers}{39}{paragraph*.47}%
+\contentsline {paragraph}{Principes de Conception}{41}{paragraph*.49}%
+\contentsline {subsection}{\numberline {3.2.2}Architecture applicative}{41}{subsection.3.2.2}%
+\contentsline {chapter}{\numberline {4}Implémentation et Développement}{42}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Architecture du code}{42}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Architecture générale}{42}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Back-end Spring Boot}{42}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Front-end React}{42}{subsection.4.1.3}%
+\contentsline {subsubsection}{Architecture des composants}{42}{subsubsection*.50}%
+\contentsline {subsubsection}{Pages principales}{42}{subsubsection*.51}%
+\contentsline {subsubsection}{Gestion de l'\'etat}{43}{subsubsection*.52}%
+\contentsline {section}{\numberline {4.2}S\'ecurit\'e et authentification}{43}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Gestion des donn\'ees et migrations}{43}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Développement frontend React}{43}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Configuration et outils de développement}{43}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Architecture des composants React}{43}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Intégration backend-frontend}{44}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Tests, d\'eploiement et ex\'ecution}{45}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Backend}{45}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Frontend}{45}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Déploiement intégré}{45}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Intégration et tests}{45}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Stratégie de tests}{45}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Validation et recette}{46}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}Déploiement et mise en production}{46}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Environnement de déploiement}{46}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Procédures de mise en production}{46}{subsection.4.7.2}%
+\contentsline {section}{\numberline {4.8}Bilan et perspectives}{46}{section.4.8}%
+\contentsline {chapter}{Conclusion Générale}{47}{chapter*.57}%
+\contentsline {chapter}{Annexes}{51}{chapter*.59}%

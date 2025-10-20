@@ -1,0 +1,22 @@
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces COS'ONE \textendash {} Conseil des \OE uvres Sociales de l'ONE}}{10}{figure.caption.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Spring Boot - Framework de développement Java}}{16}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces PostgreSQL - Système de gestion de base de données relationnelle}}{17}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Diagramme d'activité - Première connexion utilisateur interne}}{20}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Diagramme d'activité - Vérification SMS et création de mot de passe}}{22}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Diagramme d'activité - Connexion régulière utilisateur interne}}{24}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Diagramme d'activité - Connexion utilisateur externe}}{26}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Diagramme d'activité - Gestion des codes d'authentification externes}}{28}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Vue d'ensemble du processus d'inscription et d'authentification}}{30}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Diagramme de séquence - Bilan du processus de réservation complet}}{33}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Modèle Conceptuel de Données (MCD) du portail du COSONE}}{37}{figure.caption.41}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Diagramme de classes du portail du COSONE}}{40}{figure.caption.48}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces React - Bibliothèque JavaScript pour interfaces utilisateur}}{44}{figure.caption.53}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces JavaScript ES6+ - Langage de programmation pour le développement web}}{44}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Axios - Client HTTP pour les appels API}}{44}{figure.caption.55}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Maven - Outil de gestion de projet et de build}}{45}{figure.caption.56}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces QR Code - Accès rapide au repository GitHub}}{51}{figure.caption.60}%

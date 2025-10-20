@@ -1,0 +1,24 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\vspace{0.8\baselineskip} % espace sous le titre
+
+% Aération du texte (local à ce fichier)
+\begingroup
+\setlength{\parindent}{0pt}      % pas d'indentation
+\setlength{\parskip}{0.8\baselineskip} % espace entre paragraphes
+
+
+COS'ONE Portal is a reservation management project based on a PostgreSQL relational database, automatically generated and maintained via Hibernate from JPA entities. The schema centralizes seven key tables covering users, holiday centers, types of accommodation, reservations, accompanying persons, as well as authentication and SMS verification mechanisms.
+
+The main relationships structure a consistent reservation flow: each reservation references a center and a type of accommodation, and may include several accompanying persons. Data integrity is ensured through foreign keys, uniqueness and non-null constraints, as well as temporal consistency rules.
+
+Performance is optimized with targeted indexes on frequently used search criteria (employee ID, dates, status).
+
+Finally, security relies on Spring Security for password encryption and both application- and database-level validations, complemented by regular backup recommendations.  
+
+\par\medskip
+
+
+
+\endgroup

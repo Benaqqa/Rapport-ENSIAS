@@ -1,0 +1,562 @@
+\chapter{Analyse et Conception}
+
+\section{Analyse}
+
+\subsection{Cahier des charges fonctionnel}
+Le syst\`eme doit permettre \`a un agent de consulter l'offre (centres, types de logement), v\'erifier la disponibilit\'e selon des crit\`eres (dates, type), cr\'eer une r\'eservation et en suivre le statut jusqu'\`a la confirmation de paiement. C\^ot\'e administration, il doit offrir la gestion du catalogue (activation/d\'esactivation), la gestion des utilisateurs/roles et un premier niveau de pilotage (statistiques simples).
+
+Exigences principales (extraits) :
+\begin{itemize}
+    \item \textbf{Authentification et inscription}: inscription par code externe unique, v\'erification SMS, connexion, d\'econnexion;
+    \item \textbf{Catalogue}: consultation des centres actifs et de leurs types de logement, filtrage par ville/crit\`eres, activation/d\'esactivation;
+    \item \textbf{Disponibilit\'e}: v\'erification de conflits de dates pour un centre/type donn\'e, r\`egle temporelle \(date\_debut < date\_fin\);
+    \item \textbf{R\'eservation}: saisie des informations, nombre de personnes, ajout d'accompagnants, calcul du prix, cr\'eation de la r\'eservation;
+    \item \textbf{Paiement}: enregistrement de la m\'ethode et de la r\'ef\'erence, mise \`a jour du statut, envoi de confirmation;
+    \item \textbf{Administration}: g\'en\'eration de codes d'authentification, gestion des utilisateurs et des roles, consultation de statistiques.
+\end{itemize}
+
+R\`egles m\'etier (extraits) :
+\begin{itemize}
+    \item Un code d'authentification externe n'est utilisable qu'une seule fois;
+    \item Un username, un CIN, un matricule et un num\'ero de t\'el\'ephone sont uniques;
+    \item Une r\'eservation respecte la capacit\'e du logement et la coh\'erence des dates;
+    \item Le paiement doit \^etre confirm\'e dans un d\'elai d\'efini (date\_limite\_paiement).
+\end{itemize}
+
+\subsection{Exigences non fonctionnelles}
+\begin{itemize}
+    \item \textbf{Performance}: temps de r\'eponse court pour les parcours critiques, index sur matricule, dates, statut;
+    \item \textbf{Disponibilit\'e}: service op\'erationnel en heures ouvr\'ees, gestion de pics saisonniers;
+    \item \textbf{S\'ecurit\'e}: contr\^oles d'acc\`es par roles, chiffrement des mots de passe, v\'erification SMS, protections CSRF/XSS/SQLi;
+    \item \textbf{Compatibilit\'e}: navigateurs r\'ecents, responsive de base;
+    \item \textbf{Maintenabilit\'e}: architecture en couches, entit\'es JPA, services testables, configuration externalisable.
+\end{itemize}
+
+\subsection{Diagrammes d'analyse}
+
+Cette section présente les diagrammes d'activité du portail du COSONE, décrivant les flux de processus pour les principales fonctionnalités du système. Les diagrammes sont organisés par domaines fonctionnels pour une meilleure compréhension et une navigation facilitée.
+
+\subsubsection{Processus d'Authentification et Gestion des Utilisateurs}
+
+Le portail du COSONE distingue deux types d'utilisateurs avec des processus d'authentification différents :
+
+\paragraph{Processus d'Inscription des Utilisateurs Internes (Employés)}
+
+Les utilisateurs internes (employés de l'entreprise) suivent un processus d'inscription en trois étapes principales :
+
+\textbf{Étape 1 - Première Connexion :}
+\begin{itemize}
+    \item L'utilisateur accède à la page de connexion
+    \item Il sélectionne l'option "Connexion Interne"
+    \item Il clique sur "Première connexion"
+    \item Il saisit son Matricule ou Num CIN
+    \item Le système vérifie l'existence de l'utilisateur en base
+    \item Vérification que l'utilisateur n'a pas déjà un mot de passe
+    \item Vérification de la présence d'un numéro de téléphone associé
+    \item Génération et envoi d'un code SMS de vérification
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{images/diagrammes/neo_theme.pdf}
+\caption{Diagramme d'activité - Première connexion utilisateur interne}
+\label{fig:premiere-connexion}
+\end{figure}
+
+\textbf{Étape 2 - Vérification SMS et Création du Mot de Passe :}
+\begin{itemize}
+    \item L'utilisateur reçoit un SMS avec un code de vérification
+    \item Il saisit le code reçu sur la page de vérification
+    \item Le système valide le code et vérifie qu'il n'est pas expiré
+    \item Redirection vers la page de création de mot de passe
+    \item L'utilisateur crée son mot de passe
+    \item Validation de la force du mot de passe
+    \item Enregistrement du mot de passe en base
+    \item Connexion automatique et redirection vers l'espace utilisateur
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{images/diagrammes/verification-sms..pdf}
+\caption{Diagramme d'activité - Vérification SMS et création de mot de passe}
+\label{fig:verification-sms}
+\end{figure}
+
+\textbf{Étape 3 - Connexion Régulière :}
+\begin{itemize}
+    \item L'utilisateur accède à la page de connexion
+    \item Il sélectionne "Connexion Interne"
+    \item Il saisit son Matricule ou Num CIN et son mot de passe
+    \item Le système vérifie les identifiants
+    \item Authentification réussie et redirection vers l'espace utilisateur
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{images/diagrammes/cnx_reguliere.pdf}
+\caption{Diagramme d'activité - Connexion régulière utilisateur interne}
+\label{fig:connexion-reguliere}
+\end{figure}
+
+\paragraph{Processus d'Inscription des Utilisateurs Externes}
+
+Les utilisateurs externes s'authentifient via des codes d'authentification à usage unique :
+
+\begin{itemize}
+    \item L'utilisateur externe accède à la page de connexion
+    \item Il sélectionne "Connexion Externe"
+    \item Il saisit le code d'authentification externe fourni par l'administrateur
+    \item Il saisit son prénom et nom
+    \item Le système vérifie l'existence et la validité du code
+    \item Vérification que le code n'a pas déjà été utilisé
+    \item Vérification de la correspondance des noms avec ceux associés au code
+    \item Marquage du code comme utilisé
+    \item Création d'une session temporaire avec le rôle "EXTERN"
+    \item Authentification automatique et redirection
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{images/diagrammes/cnx_extern.pdf}
+\caption{Diagramme d'activité - Connexion utilisateur externe}
+\label{fig:connexion-externe}
+\end{figure}
+
+\paragraph{Processus de Gestion des Codes d'Authentification Externes}
+
+Les administrateurs gèrent les codes d'authentification pour les utilisateurs externes :
+
+\begin{itemize}
+    \item L'administrateur accède à l'interface de génération de codes
+    \item Il saisit le prénom et nom de l'utilisateur externe
+    \item Le système génère un code unique aléatoirement
+    \item Vérification de l'unicité du code en base de données
+    \item Enregistrement du code avec les informations associées
+    \item Marquage du code comme non utilisé
+    \item Affichage du code généré à l'administrateur
+    \item Communication du code à l'utilisateur externe
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/diagrammes/generation_code.pdf}
+\caption{Diagramme d'activité - Gestion des codes d'authentification externes}
+\label{fig:gestion-codes-externes}
+\end{figure}
+
+\paragraph{Bilan du Processus d'Inscription et d'Authentification}
+
+Le portail du COSONE implémente un processus d'inscription et d'authentification robuste qui distingue clairement deux types d'utilisateurs :
+
+\textbf{Utilisateurs Internes (Employés) :}
+\begin{itemize}
+    \item Processus d'inscription en trois étapes : première connexion, vérification SMS, création de mot de passe
+    \item Authentification permanente via matricule/CIN et mot de passe
+    \item Vérification SMS obligatoire lors de la première connexion
+    \item Sessions persistantes avec rôle USER/ADMIN
+    \item Numéro de téléphone obligatoire pour la vérification
+\end{itemize}
+
+\textbf{Utilisateurs Externes :}
+\begin{itemize}
+    \item Authentification via codes d'authentification à usage unique générés par les administrateurs
+    \item Pas de mot de passe permanent requis
+    \item Processus simplifié : saisie du code + prénom/nom
+    \item Sessions temporaires avec rôle EXTERN
+    \item Codes générés et gérés par les administrateurs
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{images/diagrammes/the_whole_process.pdf}
+\caption{Vue d'ensemble du processus d'inscription et d'authentification}
+\label{fig:the-whole-process}
+\end{figure}
+
+\subsubsection{Processus de Réservation et Gestion des Séjours}
+
+\paragraph{Processus de Création de Réservation}
+
+Le processus de réservation guide l'utilisateur depuis la sélection jusqu'à la confirmation :
+
+\begin{itemize}
+    \item L'utilisateur connecté accède à la section réservation
+    \item Affichage de la liste des centres disponibles
+    \item Sélection du centre par l'utilisateur
+    \item Affichage des types de logement du centre sélectionné
+    \item Sélection du type de logement souhaité
+    \item Choix des dates de séjour par l'utilisateur
+    \item Validation de la cohérence des dates (date début < date fin)
+    \item Vérification de la disponibilité pour les dates choisies
+    \item Saisie du nombre de personnes
+    \item Vérification de la capacité du logement sélectionné
+    \item Calcul automatique du prix total
+    \item Affichage du récapitulatif et du prix
+    \item Ajout des personnes d'accompagnement (optionnel)
+    \item Confirmation de la réservation par l'utilisateur
+    \item Création de la réservation en base de données
+    \item Génération de la date limite de paiement
+    \item Envoi d'email de confirmation
+    \item Affichage de la page de confirmation
+\end{itemize}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\textwidth]{images/diagrammes/creation-reservation.png}
+% \caption{Diagramme d'activité - Création de réservation}
+% \label{fig:creation-reservation}
+% \end{figure}
+
+\textbf{Contraintes temporelles :}
+\begin{itemize}
+    \item Réservation minimum 10 jours à l'avance
+    \item Dates de début < dates de fin
+    \item Respect des créneaux de disponibilité
+\end{itemize}
+
+\paragraph{Processus de Vérification de Disponibilité}
+
+Ce processus vérifie la disponibilité d'un logement pour des dates données :
+
+\begin{itemize}
+    \item L'utilisateur sélectionne le centre et le type de logement
+    \item Il choisit les dates souhaitées
+    \item Le système récupère toutes les réservations existantes
+    \item Filtrage des réservations par centre et type de logement
+    \item Vérification des conflits de dates
+    \item Si conflit détecté : calcul des créneaux disponibles
+    \item Retour du statut : disponible, disponible avec créneaux, ou non disponible
+\end{itemize}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\textwidth]{images/diagrammes/verification-disponibilite.png}
+% \caption{Diagramme d'activité - Vérification de disponibilité}
+% \label{fig:verification-disponibilite}
+% \end{figure}
+
+\paragraph{Processus d'Annulation de Réservation}
+
+Gestion sécurisée des annulations avec libération des créneaux :
+
+\begin{itemize}
+    \item L'utilisateur accède à la liste de ses réservations
+    \item Affichage de toutes les réservations de l'utilisateur
+    \item Sélection de la réservation à annuler
+    \item Vérification du statut de la réservation
+    \item Contrôle des conditions d'annulation
+    \item Affichage des détails de la réservation
+    \item Demande de confirmation d'annulation
+    \item Marquage de la réservation comme annulée
+    \item Libération des créneaux de disponibilité
+    \item Envoi d'email de confirmation d'annulation
+    \item Affichage de la confirmation d'annulation
+\end{itemize}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\textwidth]{images/diagrammes/annulation-reservation.png}
+% \caption{Diagramme d'activité - Annulation de réservation}
+% \label{fig:annulation-reservation}
+% \end{figure}
+
+\paragraph{Bilan du Processus de Réservation - Vue d'Ensemble}
+
+Le diagramme de séquence suivant présente une vue d'ensemble simplifiée du cycle de vie complet d'une réservation, regroupant les interactions en cinq phases principales :
+
+\begin{enumerate}
+    \item \textbf{Phase 1 - Consultation} : Affichage des centres et types de logement disponibles
+    \item \textbf{Phase 2 - Sélection et Validation} : Vérification de disponibilité, capacité et calcul du prix
+    \item \textbf{Phase 3 - Création Réservation} : Enregistrement avec accompagnants, définition de la date limite (24h)
+    \item \textbf{Phase 4 - Paiement} : Validation du délai et confirmation du paiement
+    \item \textbf{Phase 5 - Consultation} : Accès à l'historique des réservations
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.85\textheight,keepaspectratio]{images/diagrammes/processus_reservation.pdf}
+\caption{Diagramme de séquence - Bilan du processus de réservation complet}
+\label{fig:processus-reservation}
+\end{figure}
+
+\textbf{Points clés du processus :}
+\begin{itemize}
+    \item \textbf{Statuts de réservation} : EN\_ATTENTE\_PAIEMENT $\to$ PAYEE ou EXPIREE
+    \item \textbf{Délai de paiement} : Maximum 24 heures après création
+    \item \textbf{Validations critiques} : Disponibilité des dates, capacité du logement, respect des délais
+    \item \textbf{Notifications} : Emails de confirmation envoyés à chaque étape clé (création, paiement)
+    \item \textbf{Accompagnants} : Ajout optionnel avant la confirmation de la réservation
+    \item \textbf{Traçabilité} : Toutes les opérations sont enregistrées en base de données
+\end{itemize}
+
+\subsubsection{Processus de Paiement et Gestion Financière}
+
+\paragraph{Processus de Paiement}
+
+Le processus de paiement inclut toutes les vérifications nécessaires :
+
+\begin{itemize}
+    \item L'utilisateur accède à sa réservation
+    \item Vérification du statut de la réservation
+    \item Contrôle que le statut est "EN\_ATTENTE\_PAIEMENT"
+    \item Vérification de la date limite de paiement
+    \item Contrôle que la date limite n'est pas dépassée
+    \item Affichage des méthodes de paiement disponibles
+    \item Sélection de la méthode de paiement par l'utilisateur
+    \item Saisie de la référence de paiement
+    \item Validation de la référence de paiement
+    \item Enregistrement des informations de paiement
+    \item Mise à jour du statut de la réservation à "PAYÉE"
+    \item Envoi d'email de confirmation de paiement
+    \item Affichage de la confirmation de paiement
+\end{itemize}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\textwidth]{images/diagrammes/processus-paiement.png}
+% \caption{Diagramme d'activité - Processus de paiement}
+% \label{fig:processus-paiement}
+% \end{figure}
+
+\textbf{Contraintes de paiement :}
+\begin{itemize}
+    \item Paiement maximum 24h après création de la réservation
+    \item Statut de réservation = EN\_ATTENTE\_PAIEMENT
+    \item Date limite non dépassée
+\end{itemize}
+
+\paragraph{Processus de Calcul de Prix}
+
+Calcul automatique du prix en tenant compte de différents facteurs :
+
+\begin{itemize}
+    \item Récupération du type de logement sélectionné
+    \item Récupération du prix par nuit
+    \item Calcul du nombre de nuits entre les dates
+    \item Application du prix de base
+    \item Vérification si les dates incluent un weekend
+    \item Application des majorations weekend si applicable
+    \item Calcul du prix total final
+    \item Retour du prix calculé
+\end{itemize}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\textwidth]{images/diagrammes/calcul-prix.png}
+% \caption{Diagramme d'activité - Calcul de prix}
+% \label{fig:calcul-prix}
+% \end{figure}
+
+\subsubsection{Processus Système et Communications}
+
+\paragraph{Processus d'Envoi de SMS}
+
+Gestion robuste de l'envoi de SMS avec gestion des échecs~:
+\begin{enumerate}
+    \item Génération d'un code de vérification
+    \item Enregistrement en base avec expiration
+    \item Formatage du message SMS
+    \item Appel de l'API SMS externe
+    \item Gestion des échecs d'envoi
+    \item Marquage du statut d'envoi
+\end{enumerate}
+
+\paragraph{Processus de Validation et Contrôles Système}
+
+Le système implémente plusieurs niveaux de validation :
+
+\textbf{Validations Temporelles :}
+\begin{itemize}
+    \item Réservations : Minimum 10 jours à l'avance
+    \item Paiement : Maximum 24h après création
+    \item Codes SMS : Expiration après 10 minutes
+\end{itemize}
+
+\textbf{Validations de Capacité :}
+\begin{itemize}
+    \item Logements : Nombre de personnes $\leq$ capacité maximale
+    \item Centres : Vérification de l'activité du centre
+\end{itemize}
+
+\textbf{Validations de Données :}
+\begin{itemize}
+    \item Unicité : CIN, matricule, numéro de téléphone
+    \item Format : Validation des formats de données
+    \item Cohérence : Dates de début < dates de fin
+\end{itemize}
+
+\subsubsection{Points de Contrôle et Gestion des Erreurs}
+
+\paragraph{Stratégies de Validation}
+
+Le système implémente plusieurs niveaux de validation pour assurer la cohérence et la sécurité~:
+
+\textbf{Validation en Temps Réel :}
+\begin{itemize}
+    \item Vérification immédiate des données saisies
+    \item Feedback instantané à l'utilisateur
+    \item Prévention des erreurs avant soumission
+\end{itemize}
+
+\textbf{Validation Métier :}
+\begin{itemize}
+    \item Respect des règles de gestion spécifiques au domaine
+    \item Contrôles de cohérence entre les différentes entités
+    \item Validation des droits d'accès et permissions
+\end{itemize}
+
+\paragraph{Gestion des Erreurs et Exceptions}
+
+\textbf{Types d'Erreurs Gérées :}
+\begin{enumerate}
+    \item \textbf{Erreurs de Validation} : Données incorrectes ou incomplètes
+    \item \textbf{Erreurs de Conflit} : Conflits de disponibilité ou d'unicité
+    \item \textbf{Erreurs Système} : Problèmes techniques (SMS, base de données)
+    \item \textbf{Erreurs de Sécurité} : Tentatives d'accès non autorisé
+\end{enumerate}
+
+\textbf{Mécanismes de Gestion :}
+\begin{itemize}
+    \item \textbf{Messages d'erreur clairs} : Information précise pour l'utilisateur
+    \item \textbf{Rollback automatique} : Annulation des opérations en cas d'échec
+    \item \textbf{Logs détaillés} : Traçabilité pour débogage et audit
+    \item \textbf{Récupération gracieuse} : Continuation du service malgré les erreurs
+\end{itemize}
+
+\paragraph{Monitoring et Traçabilité}
+
+\textbf{Points de Contrôle :}
+\begin{itemize}
+    \item Enregistrement de toutes les actions utilisateur
+    \item Suivi des performances des processus critiques
+    \item Monitoring de la disponibilité des services externes
+    \item Alertes automatiques en cas de problème
+\end{itemize}
+
+\textbf{Tableaux de Bord :}
+\begin{itemize}
+    \item Statistiques d'utilisation en temps réel
+    \item Métriques de performance des processus
+    \item Indicateurs de qualité du service
+    \item Rapports d'activité pour l'administration
+\end{itemize}
+\section{Conception}
+
+\subsection{Mod\`ele de donn\'ees}
+
+\subsubsection{Modèle Conceptuel de Données (MCD)}
+
+Le Modèle Conceptuel de Données du portail du COSONE représente la structure logique de la base de données selon la méthodologie Merise. Il définit les entités principales, leurs attributs et les relations qui les lient.
+
+\paragraph{Entités Principales}
+
+Le syst\`eme s'appuie sur les entit\'es suivantes :
+
+\begin{itemize}
+    \item \textbf{User} : Gestion des utilisateurs (identit\'es, r\^oles USER/ADMIN/EXTERN, authentification)
+    \item \textbf{Centre} : Information sur les centres de vacances (nom, localisation, statut actif)
+    \item \textbf{TypeLogement} : Types d'h\'ebergement (capacit\'e, prix par nuit, activation)
+    \item \textbf{Reservation} : Cycle de vie complet (p\'eriode, statut, paiement, prix total)
+    \item \textbf{PersonneAccompagnement} : D\'etails des accompagnants (identit\'e, relation)
+    \item \textbf{ExternAuthCode} : Codes d'authentification \`a usage unique pour utilisateurs externes
+    \item \textbf{PhoneVerificationCode} : Codes SMS de v\'erification avec expiration
+\end{itemize}
+
+\paragraph{Relations et Cardinalités}
+
+Les relations principales structurant le mod\`ele :
+
+\begin{itemize}
+    \item \texttt{User} \textbf{effectue} \texttt{Reservation} : (1,N) -- Un utilisateur peut créer plusieurs réservations
+    \item \texttt{Centre} \textbf{possède} \texttt{TypeLogement} : (1,N) -- Un centre propose plusieurs types de logement
+    \item \texttt{Reservation} \textbf{concerne} \texttt{Centre} : (N,1) -- Une réservation est liée à un seul centre
+    \item \texttt{Reservation} \textbf{utilise} \texttt{TypeLogement} : (N,1) -- Une réservation concerne un seul type
+    \item \texttt{Reservation} \textbf{inclut} \texttt{PersonneAccompagnement} : (1,N) -- Une réservation peut avoir plusieurs accompagnants
+    \item \texttt{User (Admin)} \textbf{génère} \texttt{ExternAuthCode} : (1,N) -- Un administrateur génère des codes
+    \item \texttt{User} \textbf{reçoit} \texttt{PhoneVerificationCode} : (1,N) -- Un utilisateur peut recevoir plusieurs codes SMS
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.95\textheight,keepaspectratio]{images/diagrammes/MCD.pdf}
+\caption{Modèle Conceptuel de Données (MCD) du portail du COSONE}
+\label{fig:mcd-cosone}
+\end{figure}
+
+\paragraph{Contraintes d'Intégrité}
+
+Le mod\`ele garantit l'int\'egrit\'e des donn\'ees via plusieurs types de contraintes :
+
+\textbf{Contraintes d'Unicité :}
+\begin{itemize}
+    \item \texttt{User.cin}, \texttt{User.matricule}, \texttt{User.telephone} : valeurs uniques
+    \item \texttt{ExternAuthCode.code} : code unique et non réutilisable
+\end{itemize}
+
+\textbf{Contraintes de Domaine :}
+\begin{itemize}
+    \item \texttt{Reservation.date\_debut < Reservation.date\_fin} : coh\'erence temporelle
+    \item \texttt{Reservation.nombre\_personnes $\leq$ TypeLogement.capacite\_max} : respect de la capacit\'e
+    \item \texttt{Reservation.date\_limite\_paiement = created\_at + 24h} : d\'elai de paiement fixe
+\end{itemize}
+
+\textbf{Contraintes Référentielles :}
+\begin{itemize}
+    \item Cascade ON DELETE pour \texttt{PersonneAccompagnement} (suppression avec la réservation)
+    \item Restriction ON DELETE pour \texttt{TypeLogement} et \texttt{Centre} (si réservations existantes)
+\end{itemize}
+
+\paragraph{Index et Performance}
+
+Pour optimiser les performances, des index sont d\'efinis sur les attributs fr\'equemment utilis\'es en recherche :
+\begin{itemize}
+    \item Index sur \texttt{User.matricule}, \texttt{User.username}, \texttt{User.telephone}
+    \item Index compos\'e sur \texttt{Reservation(centre\_id, type\_logement\_id)} pour la v\'erification de disponibilit\'e
+    \item Index sur \texttt{Reservation.date\_debut}, \texttt{Reservation.date\_fin} pour les recherches temporelles
+    \item Index sur \texttt{Reservation.statut} pour le filtrage des r\'eservations actives
+\end{itemize}
+
+\subsubsection{Diagramme de Classes}
+
+Le diagramme de classes repr\'esente la structure orient\'ee objet du portail du COSONE, d\'ecrivant les classes principales, leurs attributs, m\'ethodes et les relations entre elles.
+
+\paragraph{Classes Entités (Domain Model)}
+
+\textbf{User} : Classe centrale pour l'authentification avec les attributs id, username, password, nom, pr\'enom, cin, matricule, telephone, role. Relations OneToMany avec Reservation.
+
+\textbf{Centre} : Repr\'esentation des centres de vacances avec nom, ville, adresse, description, statut actif. Relations OneToMany avec TypeLogement et Reservation.
+
+\textbf{TypeLogement} : Types d'h\'ebergement avec capacit\'e maximale, prix par nuit et statut actif. Relation ManyToOne avec Centre et OneToMany avec Reservation.
+
+\textbf{Reservation} : Gestion compl\`ete avec dates, nombre de personnes, prix total, statut et m\'ethode de paiement. Relations ManyToOne avec User, Centre, TypeLogement et OneToMany avec PersonneAccompagnement.
+
+\paragraph{Classes Services}
+
+Les classes de service encapsulent la logique m\'etier : AuthenticationService (authentification interne/externe, SMS), ReservationService (cr\'eation et gestion), DisponibiliteService (conflits de dates), PrixService (calcul du prix), SmsService (envoi et validation des codes).
+
+\paragraph{Classes Controllers}
+
+Les contr\^oleurs Spring MVC g\`erent les requ\^etes HTTP : AuthController (authentification), ReservationController (CRUD r\'eservations), AdminController (administration), HomeController (page d'accueil).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.95\textheight,keepaspectratio]{images/diagrammes/diagramme_classe.pdf}
+\caption{Diagramme de classes du portail du COSONE}
+\label{fig:diagramme-classes}
+\end{figure}
+
+\paragraph{Principes de Conception}
+
+Le diagramme refl\`ete la s\'eparation des responsabilit\'es (couches distinctes), l'encapsulation (attributs priv\'es), l'h\'eritage et polymorphisme (authentification), l'injection de d\'ependances (Spring DI) et les patterns Repository, Service, MVC et DTO.
+
+\subsection{Architecture applicative}
+L'architecture suit un mod\`ele en couches : (1) pr\'esentation (Thymeleaf/HTML/CSS/JS), (2) API web (contr\^oleurs Spring MVC), (3) service (logique m\'etier), (4) acc\`es aux donn\'ees (JPA/Hibernate), (5) s\'ecurit\'e transversale (Spring Security) et (6) int\'egrations (SMS, contenu CMS).
+
+Points cl\'es :
+\begin{itemize}
+    \item \textbf{Contr\^oleurs} fins et idempotents, renvoyant des vues ou r\'eponses selon le parcours;
+    \item \textbf{Services} encapsulant la logique m\'etier (v\'erification disponibilit\'e, calcul de prix, statuts);
+    \item \textbf{Repositories} bas\'es sur Spring Data JPA (requ\^etes d\'eriv\'ees et index c\^ot\'e BD);
+    \item \textbf{S\'ecurit\'e} par configuration centralis\'ee (routes publiques/priv\'ees, roles), v\'erification SMS;
+    \item \textbf{Configuration} externalisable (profils, variables) et migrations g\'er\'ees par entit\'es JPA.
+\end{itemize}

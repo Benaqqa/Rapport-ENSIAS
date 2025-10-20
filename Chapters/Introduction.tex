@@ -1,0 +1,12 @@
+
+
+COS’ONE est un système de gestion des réservations fondé sur PostgreSQL, dont le schéma relationnel est généré et mis à jour automatiquement par Hibernate (\texttt{spring.jpa.hibernate.ddl-auto=update}) à partir des entités JPA.  
+Il centralise la gestion des utilisateurs avec rôles (USER/ADMIN) et identifiants uniques (nom d’utilisateur, CIN, matricule, téléphone), des centres de vacances et de leurs caractéristiques (coordonnées, statut actif), des types de logement (capacité, prix, activation), ainsi que du cycle de vie complet des réservations.  
+
+Chaque réservation capture les informations du réservant, la période de séjour (\texttt{date\_debut} et \texttt{date\_fin}), les références au centre et au type de logement, le nombre de personnes, le statut, le suivi de paiement (méthode, référence, dates) et d’éventuels commentaires. Des personnes accompagnantes peuvent également y être rattachées. Le dispositif inclut aussi des mécanismes d’authentification externe et de vérification par SMS grâce à des tables dédiées aux codes, avec suivi de l’état d’utilisation, de la création et de l’expiration.  
+
+Le modèle de données s’appuie sur des relations structurantes : chaque réservation est liée à un centre et à un type de logement (Many-to-One), et peut comporter plusieurs accompagnants (One-to-Many). L’intégrité des données est assurée par des clés étrangères, des contraintes d’unicité sur les identifiants sensibles, des règles de non-nullité sur les champs essentiels, ainsi que par une cohérence temporelle imposant \texttt{date\_debut < date\_fin}.  
+
+Les performances de recherche sont renforcées par des index ciblés sur les critères les plus fréquents, notamment le matricule, les dates et le statut des réservations, l’identification des utilisateurs, ainsi que la date d’expiration des codes SMS.  
+
+Sur le plan de la sécurité, Spring Security garantit le chiffrement des mots de passe, et la validation des entrées est effectuée à la fois au niveau applicatif et au niveau base. Enfin, des sauvegardes régulières PostgreSQL sont recommandées pour assurer la résilience. Le pilotage du schéma par les entités JPA facilite l’évolution et la maintenance du modèle, avec une activation/désactivation logique du catalogue (centres et types de logement) permettant une gestion opérationnelle souple.  
